@@ -1,0 +1,8 @@
+US Hospital Quality and Patient Experience Dashboard
+Copyright (c) 2026 Uzma Ejaz. All rights reserved for the code, notebook, SQL, DAX, dashboard design and documentation.
+You may view this project; ask the author before reusing it.
+
+Data credit
+The three raw_*.csv files are data published by the Centers for Medicare & Medicaid Services (CMS),
+Provider Data Catalog (https://data.cms.gov/provider-data/), a US Government open data source.
+CMS is not affiliated with this project and does not endorse it. The analysis and any mistakes are the author's.

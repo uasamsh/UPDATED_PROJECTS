@@ -1,0 +1,88 @@
+table _Measures
+	lineageTag: b339ec0e-1760-525d-a483-a85a84aa84d1
+
+	measure Hospitals = COUNTROWS ( hospitals )
+		formatString: #,0
+		lineageTag: b357c151-0287-5037-80b9-978a7bc81045
+
+	measure 'Rated Hospitals' = COUNT ( hospitals[overall_star_rating] )
+		formatString: #,0
+		lineageTag: 2f3fc92d-7656-5cc9-a710-b43272a46738
+
+	measure 'Avg Star Rating' = AVERAGE ( hospitals[overall_star_rating] )
+		formatString: 0.00
+		lineageTag: de2e7237-26ec-5239-88a9-2d939327dc49
+
+	measure '% 4-5 Star Hospitals' = DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[overall_star_rating] IN { 4, 5 } ), [Rated Hospitals] ) * 100
+		formatString: 0.0\%
+		lineageTag: 34ac6eb6-b32d-5c16-ba3f-f5d131b32077
+
+	measure '% 1-2 Star Hospitals' = DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[overall_star_rating] IN { 1, 2 } ), [Rated Hospitals] ) * 100
+		formatString: 0.0\%
+		lineageTag: 728fa3ef-818d-5553-9858-cbd4dcc4d97e
+
+	measure 'Avg Recommend %' = AVERAGE ( hospitals[recommend_definitely_pct] )
+		formatString: 0.0\%
+		lineageTag: 107c18d0-418e-579d-b623-a5b22d9be269
+
+	measure 'Avg Rating 9-10 %' = AVERAGE ( hospitals[rating_9_10_pct] )
+		formatString: 0.0\%
+		lineageTag: a25c933b-c015-57a9-b0a8-2e1fc8ce7fc3
+
+	measure 'Avg Nurse Communication %' = AVERAGE ( hospitals[nurse_always_pct] )
+		formatString: 0.0\%
+		lineageTag: f14d3c43-e888-5e92-86ee-b058955bc204
+
+	measure 'Avg Doctor Communication %' = AVERAGE ( hospitals[doctor_always_pct] )
+		formatString: 0.0\%
+		lineageTag: 79cfbba6-2190-56ce-b525-9f85bef17e5a
+
+	measure 'Avg Cleanliness %' = AVERAGE ( hospitals[clean_always_pct] )
+		formatString: 0.0\%
+		lineageTag: 20a2cf9f-1e28-5918-8614-eb15c68f0274
+
+	measure 'Avg Quietness %' = AVERAGE ( hospitals[quiet_always_pct] )
+		formatString: 0.0\%
+		lineageTag: 07c8a684-fd68-5c23-bf9a-6fec6257c645
+
+	measure 'Avg Survey Response Rate %' = AVERAGE ( hospitals[response_rate_pct] )
+		formatString: 0.0\%
+		lineageTag: 59aaedff-1591-5828-8364-d72bc845e624
+
+	measure 'Avg Readmission Rate %' = AVERAGE ( hospitals[readmission_rate_pct] )
+		formatString: 0.00\%
+		lineageTag: 529edb74-d302-55d4-a8ca-04e199ff9ca5
+
+	measure '% Worse Than National Readmission' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( hospitals ), hospitals[readmission_vs_national] = "Worse" ),
+			    CALCULATE ( COUNTROWS ( hospitals ), hospitals[readmission_vs_national] IN { "Better", "No different", "Worse" } )
+			) * 100
+		formatString: 0.0\%
+		lineageTag: 352e6788-81b4-53a0-b732-3c237ba828ff
+
+	measure '% With Emergency Services' = DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[emergency_services] = "Yes" ), [Hospitals] ) * 100
+		formatString: 0.0\%
+		lineageTag: be7dc166-95e9-5814-89f9-067e59fbf1c7
+
+	measure 'Birthing Friendly Hospitals' = CALCULATE ( COUNTROWS ( hospitals ), hospitals[birthing_friendly] = "Yes" )
+		formatString: #,0
+		lineageTag: 86daea91-53f9-50db-a686-40ca931c49f9
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 22d25eec-a37f-5e6c-8a24-cd4c00fea6c0
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
