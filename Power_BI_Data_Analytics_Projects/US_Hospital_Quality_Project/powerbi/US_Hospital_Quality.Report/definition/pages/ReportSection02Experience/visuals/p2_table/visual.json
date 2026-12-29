@@ -1,0 +1,313 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2_table",
+  "position": {
+    "x": 20,
+    "y": 454,
+    "z": 4000,
+    "height": 258,
+    "width": 1240,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "hospital_name"
+                }
+              },
+              "queryRef": "hospitals.hospital_name",
+              "nativeQueryRef": "hospital_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "hospitals.city",
+              "nativeQueryRef": "city",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "state"
+                }
+              },
+              "queryRef": "hospitals.state",
+              "nativeQueryRef": "state",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "hospital_type"
+                }
+              },
+              "queryRef": "hospitals.hospital_type",
+              "nativeQueryRef": "hospital_type",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "overall_star_rating"
+                }
+              },
+              "queryRef": "hospitals.overall_star_rating",
+              "nativeQueryRef": "overall_star_rating",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "recommend_definitely_pct"
+                }
+              },
+              "queryRef": "hospitals.recommend_definitely_pct",
+              "nativeQueryRef": "recommend_definitely_pct",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "readmission_rate_pct"
+                }
+              },
+              "queryRef": "hospitals.readmission_rate_pct",
+              "nativeQueryRef": "readmission_rate_pct",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "completed_surveys"
+                }
+              },
+              "queryRef": "hospitals.completed_surveys",
+              "nativeQueryRef": "completed_surveys",
+              "active": false
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hospitals"
+                  }
+                },
+                "Property": "recommend_definitely_pct"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hospitals ranked by ''would definitely recommend'' % (hospitals with few completed_surveys can reach 100%, so check that column; click a header to re-sort)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bc645533b5cab2318b9a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "hospital_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "44ff1e72779ac6215e86",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "city"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "70c64576d1b1488dec67",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "state"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a8f33d64e3206bd8d635",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "hospital_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c6e434ae4c9e70200bd7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "overall_star_rating"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3337e667b4851510a94a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "recommend_definitely_pct"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "16493b07b010130bc2d1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "readmission_rate_pct"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8cb99c6159387380e905",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "hospitals"
+              }
+            },
+            "Property": "completed_surveys"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

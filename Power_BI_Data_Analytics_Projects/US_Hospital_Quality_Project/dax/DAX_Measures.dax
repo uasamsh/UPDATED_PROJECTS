@@ -1,0 +1,71 @@
+// DAX measures of the dashboard (the same measures are already inside powerbi/US_Hospital_Quality.pbip).
+// File type: .dax = plain text. Open it with VS Code or Notepad. Power BI does not open it directly:
+// if you build the dashboard by hand, use Home > New measure and paste ONE block at a time.
+// Table name = hospitals.  The number after '//' is the value you should see when NO slicer is selected.
+
+Hospitals =
+    COUNTROWS ( hospitals )
+// expected: 5,421
+
+Rated Hospitals =
+    COUNT ( hospitals[overall_star_rating] )
+// expected: 2,869
+
+Avg Star Rating =
+    AVERAGE ( hospitals[overall_star_rating] )
+// expected: 3.08
+
+% 4-5 Star Hospitals =
+    DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[overall_star_rating] IN { 4, 5 } ), [Rated Hospitals] ) * 100
+// expected: 36.7%
+
+% 1-2 Star Hospitals =
+    DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[overall_star_rating] IN { 1, 2 } ), [Rated Hospitals] ) * 100
+// expected: 30.6%
+
+Avg Recommend % =
+    AVERAGE ( hospitals[recommend_definitely_pct] )
+// expected: 70.6%
+
+Avg Rating 9-10 % =
+    AVERAGE ( hospitals[rating_9_10_pct] )
+// expected: 71.9%
+
+Avg Nurse Communication % =
+    AVERAGE ( hospitals[nurse_always_pct] )
+// expected: 79.8%
+
+Avg Doctor Communication % =
+    AVERAGE ( hospitals[doctor_always_pct] )
+// expected: 79.7%
+
+Avg Cleanliness % =
+    AVERAGE ( hospitals[clean_always_pct] )
+// expected: 73.6%
+
+Avg Quietness % =
+    AVERAGE ( hospitals[quiet_always_pct] )
+// expected: 60.4%
+
+Avg Survey Response Rate % =
+    AVERAGE ( hospitals[response_rate_pct] )
+// expected: 22.5%
+
+Avg Readmission Rate % =
+    AVERAGE ( hospitals[readmission_rate_pct] )
+// expected: 14.98%
+
+% Worse Than National Readmission =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( hospitals ), hospitals[readmission_vs_national] = "Worse" ),
+        CALCULATE ( COUNTROWS ( hospitals ), hospitals[readmission_vs_national] IN { "Better", "No different", "Worse" } )
+    ) * 100
+// expected: 4.3%
+
+% With Emergency Services =
+    DIVIDE ( CALCULATE ( COUNTROWS ( hospitals ), hospitals[emergency_services] = "Yes" ), [Hospitals] ) * 100
+// expected: 83.1%
+
+Birthing Friendly Hospitals =
+    CALCULATE ( COUNTROWS ( hospitals ), hospitals[birthing_friendly] = "Yes" )
+// expected: 2,264
