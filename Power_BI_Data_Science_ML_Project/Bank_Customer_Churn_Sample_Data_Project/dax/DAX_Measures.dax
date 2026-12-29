@@ -1,0 +1,71 @@
+// DAX measures of the dashboard (the same measures are already inside powerbi/Bank_Churn_Dashboard.pbip).
+// File type: .dax = plain text. Open it with VS Code or Notepad. Power BI does not open it directly:
+// if you build the dashboard by hand, use Home > New measure and paste ONE block at a time.
+// Table name = churn_predictions.  The number after '//' is the value you should see when NO slicer is selected.
+
+Total Customers =
+    COUNTROWS ( churn_predictions )
+// expected: 10,000
+
+Churned Customers =
+    CALCULATE ( [Total Customers], churn_predictions[churn_label] = "Churned" )
+// expected: 2,037
+
+Retained Customers =
+    [Total Customers] - [Churned Customers]
+// expected: 7,963
+
+Churn Rate % =
+    DIVIDE ( [Churned Customers], [Total Customers] )
+// expected: 20.4%
+
+Total Balance =
+    SUM ( churn_predictions[balance] )
+// expected: 764,858,893
+
+Average Balance =
+    AVERAGE ( churn_predictions[balance] )
+// expected: 76,486
+
+Average Age =
+    AVERAGE ( churn_predictions[age] )
+// expected: 38.9
+
+Average Credit Score =
+    AVERAGE ( churn_predictions[credit_score] )
+// expected: 651
+
+Avg Churn Probability =
+    AVERAGE ( churn_predictions[churn_probability] )
+// expected: 20.3%
+
+High Risk Customers =
+    CALCULATE ( [Total Customers], churn_predictions[risk_level] = "High" )
+// expected: 970
+
+High Risk % =
+    DIVIDE ( [High Risk Customers], [Total Customers] )
+// expected: 9.7%
+
+Expected Balance Loss =
+    SUMX ( churn_predictions, churn_predictions[balance] * churn_predictions[churn_probability] )
+// expected: 185,060,005
+
+Expected Loss % =
+    DIVIDE ( [Expected Balance Loss], [Total Balance] )
+// expected: 24.2%
+
+High Risk Balance =
+    CALCULATE ( [Total Balance], churn_predictions[risk_level] = "High" )
+// expected: 90,649,841
+
+Actual Churn Rate in High Risk =
+    CALCULATE ( [Churn Rate %], churn_predictions[risk_level] = "High" )
+// expected: 83.9%
+
+Churners Caught in High and Medium % =
+    DIVIDE (
+        CALCULATE ( [Churned Customers], churn_predictions[risk_level] IN { "High", "Medium" } ),
+        [Churned Customers]
+    )
+// expected: 62.9%

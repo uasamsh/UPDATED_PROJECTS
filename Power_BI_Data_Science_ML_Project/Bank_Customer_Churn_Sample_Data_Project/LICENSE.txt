@@ -1,0 +1,5 @@
+Bank Customer Churn Prediction
+Copyright (c) 2026 Uzma Ejaz. All rights reserved for the code, notebooks, SQL, DAX, dashboard design and documentation.
+You may view this project; ask the author before reusing it.
+
+The dataset (data/Bank_Customer_Churn_Prediction.csv) is a public practice dataset and remains subject to the terms of its original source.
